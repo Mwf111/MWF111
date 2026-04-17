@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <script>
+        var _czc = _czc || [];
+        (function () {
+            var um = document.createElement("script");
+            um.src = "https://v1.cnzz.com/z.js?id=1281334347&async=1";
+            var s = document.getElementsByTagName("script")[0];
+            s.parentNode.insertBefore(um, s);
+        })();
+    </script>
+    <title>生日快乐🎂 专属你的美好</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入字体图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 生日背景音乐（经典生日快乐纯音乐） -->
+    <audio id="birthday-music" loop preload="auto">
+        <source src="https://actions.google.com/sounds/v1/holiday/happy_birthday_song.ogg" type="audio/ogg">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-18.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- 背景装饰层 -->
+    <div id="snow-container"></div>
+    <div id="decoration-container"></div>
+
+    <!-- 弹窗遮罩层 -->
+    <div id="modal-backdrop"></div>
+
+    <div class="main-content">
+        <!-- 生日祝福内容 -->
+        <div id="gift-content" class="hidden">
+            <div class="gift-area shake-animation">
+                <div class="gift-wrapper card-shadow">
+                    <!-- 女生生日专属图片 -->
+                    <img src="https://img.lovepik.com/free-png/20240120/lovepik-happy-birthday-pink-png-image_402500453_wh1200.png" alt="生日快乐" id="gift-img">
+                </div>
+            </div>
+            <!-- 生日祝福语（女生专属） -->
+            <h2 class="birthday-title">亲爱的，生日快乐🎂</h2>
+            <p class="birthday-wish">愿你永远保持少女心，眼里有星光，笑里有坦荡，一生温暖纯良，不舍爱与自由！</p>
+            <div class="btn-group">
+                <!-- 跳转至其他生日祝福页面 -->
+                <a href="https://www.birthdaywishes4friends.com/happy-birthday-wishes-for-girlfriend/" target="_blank" class="candy-btn jump-btn">
+                    更多暖心祝福 🎁
+                </a>
+                <!-- 重新播放按钮 -->
+                <button id="replay-btn" class="candy-btn replay-btn">
+                    再看一次 ✨
+                </button>
+            </div>
+            <div class="reopen-hint">愿美好与温柔永远伴你左右</div>
+        </div>
+    </div>
+
+    <!-- 弹窗内容容器 -->
+    <div id="modal-container">
+        <div class="modal card-shadow">
+            <div class="birthday-icon-circle">
+                <!-- 生日蛋糕图标（带闪烁动画） -->
+                <i class="fa-solid fa-cake-candles birthday-icon" style="font-size: 80px;"></i>
+            </div>
+            <div class="modal-body">
+                <h1 class="kawaii-title">🎂 专属生日惊喜 🎂</h1>
+                <p class="modal-text">亲爱的小仙女，这份生日美好只为你而来～</p>
+                <div class="btn-group">
+                    <button id="open-gift-btn" class="candy-btn">开启生日祝福 ✨</button>
+                </div>
+            </div>
+            <!-- 女生生日装饰元素 -->
+            <div class="deco-gift deco-pos-1">🎂</div>
+            <div class="deco-tree deco-pos-2">💖</div>
+            <div class="deco-tree deco-pos-3">🎈</div>
+            <div class="deco-tree deco-pos-4">✨</div>
+        </div>
+    </div>
+
+    <script>
+        // DOM元素获取
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const openGiftBtn = document.getElementById('open-gift-btn');
+        const giftContent = document.getElementById('gift-content');
+        const replayBtn = document.getElementById('replay-btn');
+        const birthdayMusic = document.getElementById('birthday-music');
+        
+        // 开启礼物按钮点击事件
+        openGiftBtn.addEventListener('click', function() {
+            // 显示遮罩层
+            modalBackdrop.classList.add('active');
+            // 隐藏弹窗，显示生日内容
+            setTimeout(() => {
+                giftContent.classList.remove('hidden');
+                document.getElementById('modal-container').style.display = 'none';
+                // 播放生日音乐
+                birthdayMusic.play().catch(err => {
+                    console.log('请手动点击播放音乐:', err);
+                    alert('🎵 点击页面任意位置开启生日音乐～');
+                    document.body.addEventListener('click', () => {
+                        birthdayMusic.play();
+                    }, { once: true });
+                });
+                // 创建女生生日专属装饰
+                createBirthdayDecorations();
+            }, 800);
+        });
+
+        // 重新播放按钮事件
+        replayBtn.addEventListener('click', function() {
+            // 重置页面状态
+            giftContent.classList.add('hidden');
+            document.getElementById('modal-container').style.display = 'flex';
+            modalBackdrop.classList.remove('active');
+            // 暂停音乐并重置
+            birthdayMusic.pause();
+            birthdayMusic.currentTime = 0;
+            // 清除现有装饰
+            document.getElementById('decoration-container').innerHTML = '';
+        });
+
+        // 创建女生生日装饰（粉色气球、爱心、星星等）
+        function createBirthdayDecorations() {
+            const decorationContainer = document.getElementById('decoration-container');
+            // 女生专属装饰元素
+            const emojis = ['🎈', '💖', '✨', '🍰', '🌸', '🎀', '🍬'];
+            // 马卡龙色系
+            const colors = ['#ff9eb5', '#ffb6c1', '#ffc0cb', '#f8c8dc', '#e6e6fa', '#fff0f5'];
+            
+            // 创建25个随机装饰元素
+            for (let i = 0; i < 25; i++) {
+                const emoji = document.createElement('div');
+                emoji.className = 'floating-emoji';
+                emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                // 随机位置、大小、动画延迟
+                emoji.style.left = `${Math.random() * 100}vw`;
+                emoji.style.top = `${Math.random() * 100}vh`;
+                emoji.style.fontSize = `${20 + Math.random() * 35}px`;
+                emoji.style.animationDelay = `${Math.random() * 6}s`;
+                emoji.style.color = colors[Math.floor(Math.random() * colors.length)];
+                decorationContainer.appendChild(emoji);
+            }
+        }
+
+        // 页面加载时激活弹窗
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                modalBackdrop.classList.add('active');
+            }, 500);
+        });
+    </script>
+</body>
+</html>
